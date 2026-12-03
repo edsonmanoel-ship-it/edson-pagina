@@ -20,7 +20,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#05070c;color:#f8faf
 #hm{position:fixed;top:50%;left:50%;width:20px;height:20px;margin:-10px;transform:rotate(45deg);border:2px solid #ff2a55;opacity:0}
 #aviso{position:fixed;top:22%;width:100%;text-align:center;font-size:24px;font-weight:900;color:#fbbf24;text-shadow:0 2px 12px #000}
 .bar{height:8px;background:rgba(255,255,255,.12);border-radius:4px;margin-top:6px;overflow:hidden}
-#hpf{height:100%;background:#10b981;width:100%;transition:width .15s}#arf{height:100%;background:#38bdf8;width:100%}
+#hpf{height:100%;background:#10b981;width:100%;transition:width .15s}
 .sl{display:flex;gap:8px}.s{padding:8px 11px;border:1px solid rgba(255,255,255,.15);border-radius:6px;font-size:12px;font-weight:700;color:#94a3b8;background:rgba(10,14,24,.8)}
 .s.on{border-color:#f59e0b;background:rgba(245,158,11,.2);color:#fff}
 #ammo{font-size:30px;font-weight:900;color:#fbbf24;text-align:right}
@@ -39,7 +39,14 @@ input[type=color]{width:46px;padding:2px;height:40px}
 button{padding:12px 24px;font-size:14px;font-weight:900;letter-spacing:1px;border:0;border-radius:8px;cursor:pointer;color:#05070c;background:linear-gradient(90deg,#d97706,#f59e0b)}
 button.b2{background:linear-gradient(90deg,#0284c7,#38bdf8)}
 .help{font-size:12px;color:#cbd5e1;line-height:1.7;max-width:660px}.help b{color:#38bdf8}
-#pausa,#fim{display:none}#msgnet{color:#fca5a5;font-size:13px;min-height:16px}
+#pausa,#fim,#adminLogin,#adminPanel{display:none}#msgnet{color:#fca5a5;font-size:13px;min-height:16px}
+
+#adminLogin,#adminPanel{position:fixed;z-index:45;left:50%;top:50%;transform:translate(-50%,-50%);width:min(390px,92vw);background:rgba(5,10,20,.96);border:1px solid #f59e0b;border-radius:14px;padding:22px;box-shadow:0 20px 70px #000;text-align:center}
+#adminLogin h2,#adminPanel h2{color:#fbbf24;margin-bottom:12px}
+#adminPanel label{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;padding:9px;border-bottom:1px solid #334155}
+#adminPanel input[type=checkbox]{width:20px;height:20px;accent-color:#f59e0b}
+#adminLogin input{margin:10px;width:100%}
+#inspectHint{position:fixed;bottom:18%;left:50%;transform:translateX(-50%);color:#fbbf24;background:#07111ddd;padding:8px 14px;border-radius:8px;font-size:12px;display:none}
 </style>
 </head>
 <body>
@@ -52,8 +59,8 @@ button.b2{background:linear-gradient(90deg,#0284c7,#38bdf8)}
  <div id="ch"></div><div id="hm"></div><div id="aviso"></div>
  <div class="bot">
   <div class="box" style="min-width:210px;border-left:4px solid #10b981">
-   <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800"><span>VIDA <b id="hp" style="color:#10b981">100</b></span><span>COLETE <b id="ar" style="color:#38bdf8">100</b></span></div>
-   <div class="bar"><div id="hpf"></div></div><div class="bar" style="height:5px"><div id="arf"></div></div>
+   <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800"><span>VIDA <b id="hp" style="color:#10b981">100</b></span></div>
+   <div class="bar"><div id="hpf"></div></div>
   </div>
   <div class="sl"><div class="s on" id="s1">[1] AK-47</div><div class="s" id="s2">[2] AWP</div><div class="s" id="s3">[3] PISTOLA</div><div class="s" id="s4">[4] FACA</div></div>
   <div class="box" style="border-right:4px solid #f59e0b"><div id="ammo">30 / 90</div><div id="wn" style="font-size:12px;color:#94a3b8;font-weight:800;text-align:right"></div></div>
@@ -78,8 +85,11 @@ button.b2{background:linear-gradient(90deg,#0284c7,#38bdf8)}
   <span style="font-size:11px;color:#94a3b8">Sem instalar nada: quem cria escolhe o nome da sala e os outros digitam o mesmo nome e clicam em ENTRAR. Todos precisam estar com o jogo aberto e com internet.</span>
   <div id="msgnet"></div>
  </div>
- <div class="help"><b>WASD</b> mover · <b>SHIFT</b> correr · <b>ESPAÇO</b> pular · <b>V</b> FPS/TPS · <b>1-4</b> armas · <b>R</b> recarregar · <b>Botão direito</b> mirar · <b>TAB</b> placar · <b>P</b> pausa<br><b>Q</b> câmera lenta (solo) · <b>E</b> sonar · <b>F</b> dash · <b>Y</b> inspecionar faca · <b>M</b> música</div>
+ <div class="help"><b>WASD</b> mover · <b>SHIFT</b> correr · <b>ESPAÇO</b> pular · <b>V</b> FPS/TPS · <b>1-4</b> armas · <b>R</b> recarregar · <b>Botão direito</b> mirar · <b>TAB</b> placar · <b>P</b> pausa<br><b>Q</b> câmera lenta (solo) · <b>E</b> sonar · <b>F</b> dash · <b>Y</b> inspecionar arma · <b>F10</b> menu admin · <b>M</b> música</div>
 </div>
+<div id="adminLogin"><h2>ACESSO ADMIN</h2><p class="help">Digite a senha de administrador</p><input id="adminPass" type="password" placeholder="Senha"><div class="row"><button id="adminEnter">ENTRAR</button><button id="adminCancel" class="b2">FECHAR</button></div><div id="adminMsg" class="help"></div></div>
+<div id="adminPanel"><h2>PAINEL ADMIN</h2><label>Assistência de mira (aim assist)<input id="aimToggle" type="checkbox"></label><label>Inspeção automática de arma<input id="inspectToggle" type="checkbox"></label><p class="help">A assistência acompanha suavemente o alvo mais próximo dentro do campo de visão.</p><button id="adminClose">FECHAR PAINEL</button></div>
+<div id="inspectHint">Y — INSPECIONAR ARMA</div>
 <div id="pausa" class="ov"><h1>PAUSADO</h1><button id="bCont">CONTINUAR</button><button id="bMenu1" class="b2">SAIR PARA O MENU</button></div>
 <div id="fim" class="ov"><h1 id="fimT">FIM</h1><div id="fimI" style="font-size:18px"></div><button id="bAgain">JOGAR DE NOVO</button></div>
 
@@ -268,8 +278,8 @@ const flashSpr = new THREE.Sprite(new THREE.SpriteMaterial({ map: flashTex, blen
 const PELES = [0xf1c27d, 0xe0ac69, 0xc68642, 0x8d5524, 0xffdbac], CABELOS = [0x111111, 0x3b2314, 0x6b4423, 0xd9b45a, 0x777777];
 const CLASSES = [
   { nome: 'Rusher', vida: 80, vel: 6.2, esc: .97, dano: 6, look: () => ({ tc: 'tecido', camisa: pick([0xb91c1c, 0xdc2626, 0x9a3412]), calca: 0x1e3a5f, cap: 'bone', corBone: 0x111827 }) },
-  { nome: 'Soldado', vida: 110, vel: 4.4, esc: 1, dano: 9, look: () => ({ tc: 'camo', camisa: 0x4d5a3a, calca: 0x4a5532, cap: 'capacete', colete: true }) },
-  { nome: 'Juggernaut', vida: 220, vel: 2.8, esc: 1.2, dano: 14, look: () => ({ tc: 'tecido', camisa: 0x20242c, calca: 0x161a22, cap: 'mascara', colete: true }) }
+  { nome: 'Soldado', vida: 110, vel: 4.4, esc: 1, dano: 9, look: () => ({ tc: 'camo', camisa: 0x4d5a3a, calca: 0x4a5532, cap: 'capacete' }) },
+  { nome: 'Juggernaut', vida: 220, vel: 2.8, esc: 1.2, dano: 14, look: () => ({ tc: 'tecido', camisa: 0x20242c, calca: 0x161a22, cap: 'mascara' }) }
 ];
 function etiqueta(txt, cor) {
   const c = document.createElement('canvas'); c.width = 256; c.height = 64; const x = c.getContext('2d');
@@ -282,14 +292,18 @@ function humano(o) {
   const mPele = M(o.pele, .7), mCam = new THREE.MeshStandardMaterial({ map: clothTex(o.tc || 'tecido', o.camisa), roughness: .9 }),
     mCal = new THREE.MeshStandardMaterial({ map: clothTex('jeans', o.calca), roughness: .9 }), mTen = M(0x111827, .6), mCol = M(0x1c1f26, .8, .1);
   const cabeca = new THREE.Group(); cabeca.position.y = 1.64; r.add(cabeca);
-  const rosto = new THREE.Mesh(new THREE.SphereGeometry(.13, 20, 16), new THREE.MeshStandardMaterial({ map: rostoTex(o.pele, o.cabelo), roughness: .7 })); rosto.scale.set(1, 1.15, 1.05); cabeca.add(rosto);
+  const rosto = new THREE.Mesh(new THREE.SphereGeometry(.13, 20, 16), new THREE.MeshStandardMaterial({ map: rostoTex(o.pele, o.cabelo), roughness: .7 })); rosto.scale.set(.88, 1.12, .92); cabeca.add(rosto);
   esf(.025, mPele, .13, 0, 0, cabeca); esf(.025, mPele, -.13, 0, 0, cabeca); cil(.05, .055, .1, mPele, 0, -.16, 0, cabeca);
   const extras = [];
   if (o.cap === 'capacete') { const h = new THREE.Mesh(new THREE.SphereGeometry(.155, 18, 10, 0, 6.3, 0, HZ), mCol); h.position.y = .02; h.scale.y = 1.1; cabeca.add(h); extras.push(h); }
   if (o.cap === 'bone') { const m = M(o.corBone, .8), h = new THREE.Mesh(new THREE.SphereGeometry(.14, 16, 10, 0, 6.3, 0, HZ), m); h.position.y = .03; cabeca.add(h); extras.push(h, B(.2, .015, .12, m, 0, .035, -.15, cabeca)); }
   if (o.cap === 'mascara') { const h = new THREE.Mesh(new THREE.SphereGeometry(.16, 18, 12), mCol); h.position.y = .01; h.scale.set(1, 1.1, 1.05); cabeca.add(h); extras.push(h, B(.24, .06, .03, new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e, emissiveIntensity: 2 }), 0, .02, -.16, cabeca)); }
-  B(.46, .56, .25, mCam, 0, 1.2, 0, r); B(.4, .16, .24, mCal, 0, .95, 0, r);
-  if (o.colete) { B(.5, .46, .3, mCol, 0, 1.24, 0, r); [-.14, 0, .14].forEach(x => B(.11, .1, .06, mCol, x, 1.08, -.17, r)); }
+  // Silhueta mais natural: tronco arredondado, peito, cintura e gola; sem colete
+  const torso = esf(.29, mCam, 0, 1.22, 0, r, 1.12); torso.scale.set(1.05, 1.18, .72);
+  const peito = esf(.235, mCam, 0, 1.34, -.015, r, .82); peito.scale.set(1.16, .72, .82);
+  esf(.19, mCal, 0, .96, 0, r, .48).scale.set(1.05, .55, .78);
+  cil(.105, .105, .07, mCam, 0, 1.49, 0, r);
+  const costura = M(0x263445, .95); B(.012, .28, .012, costura, .17, 1.28, -.17, r);
   const perna = x => { const q = new THREE.Group(); q.position.set(x, .92, 0); cil(.085, .07, .44, mCal, 0, -.22, 0, q); const j = new THREE.Group(); j.position.y = -.44; cil(.07, .055, .42, mCal, 0, -.21, 0, j); B(.11, .07, .24, mTen, 0, -.45, -.04, j); q.add(j); r.add(q); return { q, j }; };
   const pe = perna(-.12), pd = perna(.12);
   const bra = (x, rx, rz) => { const s = new THREE.Group(); s.position.set(x, 1.42, 0); esf(.075, mCam, 0, 0, 0, s); cil(.065, .06, .3, mCam, 0, -.15, 0, s); const e = new THREE.Group(); e.position.y = -.3; cil(.055, .045, .28, mPele, 0, -.14, 0, e); esf(.05, mPele, 0, -.3, 0, e); e.rotation.x = .3; s.add(e); s.rotation.set(rx, 0, rz); r.add(s); return s; };
@@ -298,10 +312,16 @@ function humano(o) {
   r.traverse(o2 => { if (o2.isMesh) { o2.castShadow = true; o2.userData.dono = r; } });
   rosto.userData.cabeca = true; extras.forEach(e => e.userData.cabeca = true);
   r.userData.meshes = []; r.traverse(o2 => o2.isMesh && r.userData.meshes.push(o2));
-  Object.assign(r.userData, { pe: pe.q, pd: pd.q, je: pe.j, jd: pd.j, mats: [mCam, mCal] }); r.scale.setScalar(o.esc || 1);
+  Object.assign(r.userData, { pe: pe.q, pd: pd.q, je: pe.j, jd: pd.j, torso, peito, mats: [mCam, mCal], torso, peito }); r.scale.setScalar(o.esc || 1);
   return r;
 }
-function andar(g, s) { const u = g.userData; u.pe.rotation.x = s; u.pd.rotation.x = -s; u.je.rotation.x = -Math.max(0, -s) * 1.1; u.jd.rotation.x = -Math.max(0, s) * 1.1; }
+function andar(g, s) {
+  const u = g.userData; if (!u.pe) return;
+  u.pe.rotation.x = s; u.pd.rotation.x = -s;
+  u.je.rotation.x = -Math.max(0, -s) * 1.1; u.jd.rotation.x = -Math.max(0, s) * 1.1;
+  if (u.torso) { u.torso.rotation.x = Math.abs(s) * .035; u.torso.position.y = 1.22 + Math.abs(s) * .025; }
+  if (u.peito) u.peito.rotation.x = Math.abs(s) * .025;
+}
 const corJog = () => parseInt(($('cor').value || '#0284c7').slice(1), 16);
 const lookJog = () => ({ tc: 'tecido', camisa: corJog(), calca: 0x1f2937, cap: 'bone', corBone: corJog() });
 const player = new THREE.Group(); scene.add(player); let modeloTPS = humano(lookJog()); modeloTPS.visible = false; player.add(modeloTPS);
@@ -309,10 +329,11 @@ const player = new THREE.Group(); scene.add(player); let modeloTPS = humano(look
 // ============================ ESTADO ============================
 let estado = 'menu', online = false, arma = 1, mun = {}, res = {};
 let podeAtirar = true, recarregando = false, mirando = false, tps = false, gatilho = false;
-let yaw = 0, pitch = 0, velY = 0, noChao = true, vida = 100, colete = 100, vidas = 3, pontos = 0, nivel = 1, abates = 0, mortes = 0;
+let yaw = 0, pitch = 0, velY = 0, noChao = true, vida = 100, vidas = 3, pontos = 0, nivel = 1, abates = 0, mortes = 0;
 let invul = 0, shake = 0, timeScale = 1, cdQ = 0, cdE = 0, cdF = 0, tAnim = 0, recuo = 0, animFaca = 0, inspec = 0, trocandoNivel = false, pasT = 0;
 const dash = new THREE.Vector3(), teclas = {}, bots = [], tracantes = [], itens = [];
 let placarNet = [], ultimoHit = null, salaAtual = '', hostId = 0, pingMs = 0;
+let adminAtivo = false, aimAssist = false, inspecArma = 0;
 const recorde = () => +localStorage.getItem('strikeops_rec') || 0;
 
 // ============================ ÁUDIO (Web Audio, sintetizado) ============================
@@ -368,7 +389,7 @@ function iniciarMusica() {
 // ============================ HUD ============================
 function hud() {
   const c = ARMAS[arma]; $('wn').textContent = c.nome; $('ammo').textContent = c.faca ? '∞' : `${mun[arma]} / ${res[arma]}`;
-  $('hp').textContent = Math.ceil(vida); $('ar').textContent = Math.ceil(colete); $('hpf').style.width = vida + '%'; $('arf').style.width = colete + '%';
+  $('hp').textContent = Math.ceil(vida); $('hpf').style.width = vida + '%';
   $('hNivel').textContent = nivel; $('hPts').textContent = pontos; $('hRec').textContent = recorde();
   $('hVidas').textContent = online ? '' : '♥'.repeat(Math.max(0, vidas)); $('hSoloW').style.display = online ? 'none' : '';
   $('hSalaW').style.display = $('hPingW').style.display = online ? '' : 'none'; $('hSala').textContent = salaAtual;
@@ -448,10 +469,10 @@ function criarItem(pos, tipo) {
 
 // ============================ DANO, MORTE, RESPAWN ============================
 const SPAWNS = [[0, 45], [-40, 40], [40, 40], [-50, -10], [50, 5], [0, -40]];
-function respawn() { const s = pick(SPAWNS); player.position.set(s[0], 0, s[1]); vida = colete = 100; invul = 2; hud(); }
+function respawn() { const s = pick(SPAWNS); player.position.set(s[0], 0, s[1]); vida = 100; invul = 2; hud(); }
 function danoJogador(d, quem, id, hs, nomeArma) {
   if (invul > 0 || estado !== 'jogo') return;
-  if (colete > 0) colete = Math.max(0, colete - d); else vida = Math.max(0, vida - d);
+  vida = Math.max(0, vida - d);
   $('flash').style.opacity = 1; setTimeout(() => $('flash').style.opacity = 0, 120); shake = Math.max(shake, .15); sfx('dano'); hud(); ultimoHit = { por: id };
   if (vida > 0) return; mortes++; sfx('morte');
   if (online) { enviar({ t: 'died', por: id, arma: nomeArma || 'AK-47', hs: !!hs }); respawn(); aviso('VOCÊ RENASCEU'); }
@@ -550,7 +571,7 @@ setInterval(() => { if (souHost && sala) paraTodos(dadosPlacar()); }, 2000);
 
 // ============================ FLUXO ============================
 function resetar() {
-  vida = colete = 100; vidas = 3; pontos = 0; nivel = 1; abates = 0; mortes = 0; invul = 1;
+  vida = 100; vidas = 3; pontos = 0; nivel = 1; abates = 0; mortes = 0; invul = 1;
   for (const k in ARMAS) { mun[k] = ARMAS[k].max; res[k] = ARMAS[k].res; } recarregando = false; player.position.set(0, 0, 45); yaw = pitch = 0;
   bots.forEach(b => scene.remove(b)); bots.length = 0; itens.forEach(i => scene.remove(i.m)); itens.length = 0;
   player.remove(modeloTPS); modeloTPS = humano(lookJog()); modeloTPS.visible = tps; player.add(modeloTPS); selArma(1);
@@ -570,7 +591,8 @@ document.addEventListener('pointerlockchange', () => { if (document.pointerLockE
 document.addEventListener('mousemove', e => { if (document.pointerLockElement !== renderer.domElement) return; const s = mirando ? (arma === 2 ? .0007 : .0013) : .0022; yaw -= e.movementX * s; pitch = Math.max(-1.35, Math.min(1.35, pitch - e.movementY * s)); });
 document.addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') return; teclas[e.code] = true; if (estado !== 'jogo') return;
-  if (/^Digit[1-4]$/.test(e.code)) selArma(+e.code[5]); if (e.code === 'KeyR') recarregar(); if (e.code === 'KeyY' && ARMAS[arma].faca) inspec = 1;
+  if (/^Digit[1-4]$/.test(e.code)) selArma(+e.code[5]); if (e.code === 'KeyR') recarregar(); if (e.code === 'KeyY') { inspecArma = 1; $('inspectHint').style.display = 'block'; setTimeout(() => $('inspectHint').style.display = 'none', 1300); }
+  if (e.code === 'F10') { e.preventDefault(); $('adminLogin').style.display = 'block'; $('adminPass').focus(); }
   if (e.code === 'KeyV') { tps = !tps; modeloTPS.visible = tps; vm.visible = !tps; $('hModo').textContent = tps ? '[V] TPS' : '[V] FPS'; }
   if (e.code === 'KeyM') musOn = !musOn; if (e.code === 'KeyP') document.exitPointerLock();
   if (e.code === 'Space' && noChao) { velY = 8.5; noChao = false; }
@@ -587,8 +609,39 @@ document.addEventListener('mousedown', e => {
 });
 document.addEventListener('mouseup', e => { if (e.button === 0) gatilho = false; });
 document.addEventListener('contextmenu', e => e.preventDefault());
+$('adminEnter').onclick = () => {
+  if ($('adminPass').value === '677') {
+    adminAtivo = true; $('adminLogin').style.display = 'none'; $('adminPanel').style.display = 'block';
+    $('adminMsg').textContent = ''; aviso('MODO ADMIN ATIVADO');
+  } else $('adminMsg').textContent = 'Senha incorreta.';
+};
+$('adminCancel').onclick = () => $('adminLogin').style.display = 'none';
+$('adminClose').onclick = () => $('adminPanel').style.display = 'none';
+$('aimToggle').onchange = e => { if (adminAtivo) aimAssist = e.target.checked; };
+$('inspectToggle').onchange = e => { if (adminAtivo) inspecArma = e.target.checked ? 1 : 0; };
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
+function atualizarAimAssist(dt) {
+  if (!adminAtivo || !aimAssist || !mirando || estado !== 'jogo') return;
+  const candidatos = [];
+  bots.forEach(b => { if (!b.userData.morto) candidatos.push(b.position.clone().add(V(0, 1.35, 0))); });
+  remotos.forEach(r => { if (r.grp.visible) candidatos.push(r.grp.position.clone().add(V(0, 1.35, 0))); });
+  if (!candidatos.length) return;
+  const frente = V(0, 0, -1).applyEuler(new THREE.Euler(pitch, yaw, 0, 'YXZ'));
+  let melhor = null, score = Infinity;
+  candidatos.forEach(p => {
+    const d = p.clone().sub(camera.position), dist = d.length(); d.normalize();
+    const ang = Math.acos(THREE.MathUtils.clamp(frente.dot(d), -1, 1));
+    if (ang < .32 && dist < 90 && ang + dist * .0008 < score) { score = ang + dist * .0008; melhor = p; }
+  });
+  if (melhor) {
+    const d = melhor.clone().sub(camera.position);
+    const alvoYaw = Math.atan2(-d.x, -d.z), alvoPitch = Math.atan2(d.y, Math.hypot(d.x, d.z));
+    let dy = alvoYaw - yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+    yaw += dy * Math.min(1, dt * 3.2);
+    pitch += (alvoPitch - pitch) * Math.min(1, dt * 3.2);
+  }
+}
 // ============================ LOOP PRINCIPAL ============================
 let ult = performance.now(); const _e = new THREE.Euler(0, 0, 0, 'YXZ');
 function loop(agora) {
@@ -599,6 +652,7 @@ function loop(agora) {
   if (estado === 'menu' || estado === 'fim') { yaw += dtReal * .1; camera.position.set(0, 14, 0); _e.set(-.35, yaw, 0); camera.quaternion.setFromEuler(_e); renderer.render(scene, camera); return; }
   if (estado !== 'jogo') { renderer.render(scene, camera); return; }
   const dt = dtReal * (online ? 1 : timeScale);
+  atualizarAimAssist(dtReal);
   cdQ = Math.max(0, cdQ - dtReal); cdE = Math.max(0, cdE - dtReal); cdF = Math.max(0, cdF - dtReal); invul = Math.max(0, invul - dtReal);
   if (gatilho && ARMAS[arma].auto) atacar();
 
@@ -620,6 +674,14 @@ function loop(agora) {
   const alvoVM = mirando ? V(0, -.15, -.32) : V(.28, -.24, -.45);
   if (anda) { alvoVM.x += Math.cos(tAnim) * .015; alvoVM.y += Math.abs(Math.sin(tAnim)) * .015; } alvoVM.z += recuo; if (recarregando) alvoVM.y -= .22;
   vm.position.lerp(alvoVM, 15 * dtReal); vm.rotation.x += ((recarregando ? -.6 : 0) - vm.rotation.x) * 10 * dtReal; vm.rotation.z += ((recarregando ? .4 : 0) - vm.rotation.z) * 10 * dtReal;
+  if (inspecArma > 0) {
+    inspecArma = Math.max(0, inspecArma - dtReal * 1.15);
+    const modelo = ARMAS[arma].modelo;
+    modelo.rotation.y = Math.sin((1 - inspecArma) * Math.PI * 2) * .72;
+    modelo.rotation.x = Math.sin((1 - inspecArma) * Math.PI) * -.35;
+  } else {
+    Object.values(ARMAS).forEach(a => { a.modelo.rotation.set(0, 0, 0); });
+  }
   if (animFaca > 0) { animFaca = Math.max(0, animFaca - dtReal * 3.5); mFaca.rotation.set(-Math.sin(animFaca * Math.PI) * 1.4, Math.sin(animFaca * Math.PI) * .9, 0); }
   else if (inspec > 0) { inspec = Math.max(0, inspec - dtReal * 1.2); mFaca.rotation.z = Math.sin(inspec * Math.PI * 2) * 3.14; } else mFaca.rotation.set(0, 0, 0);
   _e.set(pitch, yaw, 0); camera.quaternion.setFromEuler(_e);
